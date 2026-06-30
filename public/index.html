@@ -1,0 +1,1494 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>LingkunganKu — Jaga Bumi, Raih Poin</title>
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --forest: #0f1f0f;
+    --deep: #1a2e1a;
+    --moss: #3d6b47;
+    --leaf: #5a9e68;
+    --mint: #8ecf96;
+    --sand: #c8995a;
+    --amber: #e8b86d;
+    --cream: #f5ede0;
+    --red: #c0392b;
+    --text: #e8f0e8;
+    --muted: #8aab8a;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Inter', sans-serif;
+    background: var(--forest);
+    color: var(--text);
+    overflow-x: hidden;
+  }
+
+  /* ===== NAV ===== */
+  nav {
+    position: fixed; top: 0; width: 100%; z-index: 999;
+    background: rgba(10,18,10,0.92);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid rgba(90,158,104,0.2);
+    padding: 0 2rem;
+    display: flex; align-items: center; justify-content: space-between;
+    height: 64px;
+  }
+
+  .nav-logo {
+    font-family: 'Oswald', sans-serif;
+    font-size: 1.4rem; font-weight: 700;
+    color: var(--mint);
+    letter-spacing: 1px;
+  }
+
+  .nav-logo span { color: var(--amber); }
+
+  .nav-links { display: flex; gap: 2rem; }
+
+  .nav-links a {
+    text-decoration: none; color: var(--muted);
+    font-size: 0.85rem; font-weight: 500;
+    letter-spacing: 0.5px; text-transform: uppercase;
+    transition: color 0.2s;
+  }
+
+  .nav-links a:hover { color: var(--mint); }
+
+  .nav-cta {
+    background: var(--moss);
+    color: var(--mint) !important;
+    padding: 0.4rem 1.2rem;
+    border-radius: 4px;
+  }
+
+  /* ===== HERO ===== */
+  #hero {
+    min-height: 100vh;
+    display: flex; align-items: center;
+    position: relative; overflow: hidden;
+    padding: 7rem 4rem 4rem;
+  }
+
+  #particle-canvas {
+    position: absolute; inset: 0; pointer-events: none;
+  }
+
+  .hero-content { position: relative; z-index: 2; max-width: 680px; }
+
+  .hero-eyebrow {
+    font-size: 0.75rem; font-weight: 600;
+    letter-spacing: 3px; text-transform: uppercase;
+    color: var(--amber); margin-bottom: 1.2rem;
+    display: flex; align-items: center; gap: 0.6rem;
+  }
+
+  .hero-eyebrow::before {
+    content: ''; display: block;
+    width: 32px; height: 2px; background: var(--amber);
+  }
+
+  .hero-title {
+    font-family: 'Oswald', sans-serif;
+    font-size: clamp(3rem, 7vw, 5.5rem);
+    font-weight: 700;
+    line-height: 1.0;
+    letter-spacing: -1px;
+    margin-bottom: 1.5rem;
+  }
+
+  .hero-title .accent { color: var(--leaf); }
+  .hero-title .problem { color: var(--red); text-decoration: line-through; opacity: 0.7; }
+
+  .hero-sub {
+    font-size: 1.1rem; line-height: 1.7;
+    color: var(--muted); max-width: 500px;
+    margin-bottom: 2.5rem;
+  }
+
+  .hero-btns { display: flex; gap: 1rem; flex-wrap: wrap; }
+
+  .btn-primary {
+    background: var(--leaf); color: var(--forest);
+    padding: 0.9rem 2rem; border-radius: 6px;
+    font-weight: 700; font-size: 0.95rem;
+    text-decoration: none; letter-spacing: 0.5px;
+    transition: background 0.2s, transform 0.1s;
+    cursor: pointer; border: none;
+  }
+
+  .btn-primary:hover { background: var(--mint); transform: translateY(-1px); }
+
+  .btn-outline {
+    border: 1px solid var(--moss); color: var(--mint);
+    padding: 0.9rem 2rem; border-radius: 6px;
+    font-weight: 600; font-size: 0.95rem;
+    text-decoration: none;
+    transition: background 0.2s;
+    cursor: pointer; background: transparent;
+  }
+
+  .btn-outline:hover { background: rgba(90,158,104,0.1); }
+
+  .hero-stat {
+    position: absolute; right: 6rem; top: 50%;
+    transform: translateY(-50%);
+    text-align: center; z-index: 2;
+  }
+
+  .stat-ring {
+    width: 240px; height: 240px;
+    border-radius: 50%;
+    border: 3px solid rgba(90,158,104,0.3);
+    display: flex; align-items: center; justify-content: center;
+    position: relative;
+    animation: pulse-ring 3s ease-in-out infinite;
+  }
+
+  @keyframes pulse-ring {
+    0%,100% { box-shadow: 0 0 0 0 rgba(90,158,104,0.2), 0 0 0 20px rgba(90,158,104,0.05); }
+    50% { box-shadow: 0 0 0 20px rgba(90,158,104,0.1), 0 0 0 40px rgba(90,158,104,0.02); }
+  }
+
+  .stat-inner {
+    text-align: center;
+  }
+
+  .stat-num {
+    font-family: 'Oswald', sans-serif;
+    font-size: 3.5rem; font-weight: 700;
+    color: var(--amber); line-height: 1;
+  }
+
+  .stat-label {
+    font-size: 0.8rem; color: var(--muted);
+    text-transform: uppercase; letter-spacing: 1px;
+    margin-top: 0.3rem;
+  }
+
+  /* ===== SECTION BASE ===== */
+  section { padding: 6rem 4rem; }
+
+  .section-label {
+    font-size: 0.7rem; font-weight: 700;
+    letter-spacing: 3px; text-transform: uppercase;
+    color: var(--amber); margin-bottom: 0.8rem;
+  }
+
+  .section-title {
+    font-family: 'Oswald', sans-serif;
+    font-size: clamp(2rem, 4vw, 3rem);
+    font-weight: 700;
+    line-height: 1.1;
+    margin-bottom: 1rem;
+  }
+
+  .section-desc {
+    color: var(--muted); max-width: 540px;
+    line-height: 1.7; font-size: 0.95rem;
+    margin-bottom: 3rem;
+  }
+
+  /* ===== DAMPAK SECTION ===== */
+  #dampak { background: var(--deep); }
+
+  .impact-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 1.5px;
+    background: rgba(90,158,104,0.1);
+    border: 1px solid rgba(90,158,104,0.1);
+    border-radius: 12px;
+    overflow: hidden;
+  }
+
+  .impact-card {
+    background: var(--deep);
+    padding: 2rem;
+    transition: background 0.3s;
+  }
+
+  .impact-card:hover { background: rgba(90,158,104,0.06); }
+
+  .impact-icon {
+    font-size: 2.5rem; margin-bottom: 1rem;
+  }
+
+  .impact-card h3 {
+    font-family: 'Oswald', sans-serif;
+    font-size: 1.2rem; font-weight: 600;
+    margin-bottom: 0.6rem; color: var(--cream);
+  }
+
+  .impact-card p {
+    font-size: 0.88rem; line-height: 1.7;
+    color: var(--muted);
+  }
+
+  .impact-stat {
+    display: inline-block;
+    margin-top: 0.8rem;
+    font-family: 'Oswald', sans-serif;
+    font-size: 1.5rem; font-weight: 700;
+    color: var(--red);
+  }
+
+  /* ===== BANK SAMPAH SECTION ===== */
+  #bank-sampah { background: var(--forest); }
+
+  .bank-layout {
+    display: grid;
+    grid-template-columns: 1fr 1.4fr;
+    gap: 2.5rem;
+    align-items: start;
+  }
+
+  .bank-list { display: flex; flex-direction: column; gap: 1rem; }
+
+  .bank-item {
+    background: var(--deep);
+    border: 1px solid rgba(90,158,104,0.15);
+    border-radius: 10px;
+    padding: 1.2rem 1.5rem;
+    cursor: pointer;
+    transition: border-color 0.2s, background 0.2s;
+    display: flex; align-items: center; gap: 1rem;
+  }
+
+  .bank-item:hover, .bank-item.active {
+    border-color: var(--leaf);
+    background: rgba(90,158,104,0.08);
+  }
+
+  .bank-dot {
+    width: 12px; height: 12px; border-radius: 50%;
+    background: var(--leaf); flex-shrink: 0;
+    box-shadow: 0 0 8px var(--leaf);
+  }
+
+  .bank-info { flex: 1; }
+
+  .bank-name {
+    font-weight: 600; font-size: 0.95rem;
+    margin-bottom: 0.2rem; color: var(--cream);
+  }
+
+  .bank-addr {
+    font-size: 0.8rem; color: var(--muted);
+  }
+
+  .bank-dist {
+    font-family: 'Oswald', sans-serif;
+    font-size: 1rem; color: var(--amber);
+    font-weight: 600; white-space: nowrap;
+  }
+
+  .map-container {
+    border-radius: 12px; overflow: hidden;
+    border: 1px solid rgba(90,158,104,0.2);
+    position: sticky; top: 80px;
+  }
+
+  .map-placeholder {
+    background: var(--deep);
+    min-height: 480px;
+    display: flex; flex-direction: column;
+    align-items: center; justify-content: center;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .map-grid {
+    position: absolute; inset: 0;
+    background-image: 
+      linear-gradient(rgba(90,158,104,0.08) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(90,158,104,0.08) 1px, transparent 1px);
+    background-size: 40px 40px;
+  }
+
+  .map-pins {
+    position: relative; z-index: 2;
+    width: 100%; height: 480px;
+  }
+
+  .map-pin {
+    position: absolute;
+    transform: translate(-50%, -100%);
+    display: flex; flex-direction: column; align-items: center;
+    cursor: pointer;
+  }
+
+  .map-pin .pin-icon {
+    font-size: 1.8rem;
+    filter: drop-shadow(0 4px 8px rgba(0,0,0,0.5));
+    transition: transform 0.2s;
+  }
+
+  .map-pin:hover .pin-icon { transform: scale(1.2); }
+
+  .map-pin .pin-label {
+    background: var(--moss);
+    color: var(--mint);
+    font-size: 0.65rem; font-weight: 600;
+    padding: 2px 6px; border-radius: 3px;
+    white-space: nowrap;
+    margin-top: 2px;
+  }
+
+  .map-btn {
+    position: absolute; bottom: 1rem; left: 50%;
+    transform: translateX(-50%);
+    z-index: 10;
+  }
+
+  /* ===== LAPOR SAMPAH ===== */
+  #lapor { background: var(--deep); }
+
+  .lapor-layout {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 3rem;
+    align-items: start;
+  }
+
+  .upload-box {
+    border: 2px dashed rgba(90,158,104,0.3);
+    border-radius: 12px;
+    padding: 3rem 2rem;
+    text-align: center;
+    cursor: pointer;
+    transition: border-color 0.2s, background 0.2s;
+    background: rgba(90,158,104,0.03);
+    position: relative;
+  }
+
+  .upload-box:hover, .upload-box.drag-over {
+    border-color: var(--leaf);
+    background: rgba(90,158,104,0.08);
+  }
+
+  .upload-icon { font-size: 3rem; margin-bottom: 1rem; }
+
+  .upload-box h3 {
+    font-family: 'Oswald', sans-serif;
+    font-size: 1.3rem; margin-bottom: 0.5rem;
+  }
+
+  .upload-box p {
+    font-size: 0.85rem; color: var(--muted);
+    margin-bottom: 1.5rem;
+  }
+
+  #file-input { display: none; }
+
+  .preview-container {
+    display: none;
+    position: relative;
+    border-radius: 10px;
+    overflow: hidden;
+    margin-bottom: 1rem;
+  }
+
+  .preview-container img {
+    width: 100%; max-height: 260px;
+    object-fit: cover; display: block;
+  }
+
+  .preview-overlay {
+    position: absolute; inset: 0;
+    background: rgba(0,0,0,0.5);
+    display: flex; align-items: center; justify-content: center;
+    opacity: 0; transition: opacity 0.2s;
+  }
+
+  .preview-container:hover .preview-overlay { opacity: 1; }
+
+  .lapor-form { display: flex; flex-direction: column; gap: 1.2rem; }
+
+  .form-group { display: flex; flex-direction: column; gap: 0.5rem; }
+
+  .form-group label {
+    font-size: 0.8rem; font-weight: 600;
+    letter-spacing: 0.5px; color: var(--muted);
+    text-transform: uppercase;
+  }
+
+  .form-group input, .form-group select, .form-group textarea {
+    background: rgba(90,158,104,0.06);
+    border: 1px solid rgba(90,158,104,0.2);
+    border-radius: 6px;
+    padding: 0.75rem 1rem;
+    color: var(--text);
+    font-family: 'Inter', sans-serif;
+    font-size: 0.9rem;
+    transition: border-color 0.2s;
+    outline: none;
+  }
+
+  .form-group input:focus, .form-group select:focus, .form-group textarea:focus {
+    border-color: var(--leaf);
+  }
+
+  .form-group select option { background: var(--deep); }
+
+  .form-group textarea { resize: vertical; min-height: 80px; }
+
+  .poin-preview {
+    background: rgba(232,184,109,0.1);
+    border: 1px solid rgba(232,184,109,0.3);
+    border-radius: 8px;
+    padding: 1rem 1.5rem;
+    display: flex; align-items: center; gap: 1rem;
+  }
+
+  .poin-icon { font-size: 1.8rem; }
+
+  .poin-info h4 {
+    font-family: 'Oswald', sans-serif;
+    font-size: 1.2rem; color: var(--amber);
+  }
+
+  .poin-info p { font-size: 0.8rem; color: var(--muted); }
+
+  /* Hasil AI */
+  .ai-result {
+    display: none;
+    margin-top: 1rem;
+    background: rgba(90,158,104,0.08);
+    border: 1px solid rgba(90,158,104,0.3);
+    border-radius: 10px;
+    padding: 1.2rem 1.5rem;
+  }
+
+  .ai-result h4 {
+    font-family: 'Oswald', sans-serif;
+    font-size: 1rem; color: var(--mint);
+    margin-bottom: 0.5rem;
+  }
+
+  .ai-result p {
+    font-size: 0.85rem; line-height: 1.7;
+    color: var(--muted);
+  }
+
+  .ai-loading {
+    display: flex; gap: 0.3rem; align-items: center;
+    color: var(--muted); font-size: 0.85rem;
+  }
+
+  .dot-blink {
+    width: 6px; height: 6px; border-radius: 50%;
+    background: var(--leaf);
+    animation: blink 1.2s ease-in-out infinite;
+  }
+
+  .dot-blink:nth-child(2) { animation-delay: 0.2s; }
+  .dot-blink:nth-child(3) { animation-delay: 0.4s; }
+
+  @keyframes blink { 0%,100%{opacity:0.2} 50%{opacity:1} }
+
+  /* ===== LEADERBOARD ===== */
+  #leaderboard { background: var(--forest); }
+
+  .lb-layout {
+    display: grid;
+    grid-template-columns: 1.5fr 1fr;
+    gap: 3rem;
+  }
+
+  .lb-table-wrap {
+    background: var(--deep);
+    border: 1px solid rgba(90,158,104,0.15);
+    border-radius: 12px;
+    overflow: hidden;
+  }
+
+  .lb-header {
+    display: grid;
+    grid-template-columns: 60px 1fr 100px 100px;
+    padding: 0.8rem 1.5rem;
+    background: rgba(90,158,104,0.08);
+    border-bottom: 1px solid rgba(90,158,104,0.15);
+    font-size: 0.7rem;
+    font-weight: 700;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+
+  .lb-row {
+    display: grid;
+    grid-template-columns: 60px 1fr 100px 100px;
+    padding: 1rem 1.5rem;
+    border-bottom: 1px solid rgba(90,158,104,0.07);
+    align-items: center;
+    transition: background 0.2s;
+  }
+
+  .lb-row:last-child { border-bottom: none; }
+  .lb-row:hover { background: rgba(90,158,104,0.05); }
+
+  .lb-rank {
+    font-family: 'Oswald', sans-serif;
+    font-size: 1.4rem; font-weight: 700;
+    color: var(--muted);
+  }
+
+  .lb-rank.gold { color: #ffd700; }
+  .lb-rank.silver { color: #c0c0c0; }
+  .lb-rank.bronze { color: #cd7f32; }
+
+  .lb-user {
+    display: flex; align-items: center; gap: 0.8rem;
+  }
+
+  .lb-avatar {
+    width: 36px; height: 36px; border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1rem;
+    background: rgba(90,158,104,0.2);
+    border: 2px solid rgba(90,158,104,0.3);
+  }
+
+  .lb-name {
+    font-weight: 600; font-size: 0.95rem;
+    color: var(--cream);
+  }
+
+  .lb-loc {
+    font-size: 0.75rem; color: var(--muted);
+  }
+
+  .lb-laporan {
+    font-size: 0.9rem; color: var(--muted);
+    text-align: center;
+  }
+
+  .lb-poin {
+    font-family: 'Oswald', sans-serif;
+    font-size: 1.1rem; font-weight: 700;
+    color: var(--amber);
+    text-align: right;
+  }
+
+  /* My rank card */
+  .my-rank-card {
+    background: var(--deep);
+    border: 1px solid rgba(232,184,109,0.3);
+    border-radius: 12px;
+    padding: 2rem;
+    position: sticky; top: 80px;
+  }
+
+  .my-rank-card h3 {
+    font-family: 'Oswald', sans-serif;
+    font-size: 1.1rem; color: var(--amber);
+    margin-bottom: 1.5rem;
+    text-transform: uppercase; letter-spacing: 1px;
+  }
+
+  .my-stats {
+    display: grid; grid-template-columns: 1fr 1fr;
+    gap: 1rem; margin-bottom: 1.5rem;
+  }
+
+  .my-stat-box {
+    background: rgba(90,158,104,0.08);
+    border-radius: 8px; padding: 1rem;
+    text-align: center;
+  }
+
+  .my-stat-box .val {
+    font-family: 'Oswald', sans-serif;
+    font-size: 2rem; font-weight: 700;
+    color: var(--mint);
+  }
+
+  .my-stat-box .key {
+    font-size: 0.7rem; color: var(--muted);
+    text-transform: uppercase; letter-spacing: 1px;
+    margin-top: 0.2rem;
+  }
+
+  .progress-bar-wrap {
+    margin-bottom: 1rem;
+  }
+
+  .progress-label {
+    display: flex; justify-content: space-between;
+    font-size: 0.8rem; color: var(--muted);
+    margin-bottom: 0.4rem;
+  }
+
+  .progress-bar {
+    height: 6px; background: rgba(90,158,104,0.15);
+    border-radius: 99px; overflow: hidden;
+  }
+
+  .progress-fill {
+    height: 100%;
+    background: linear-gradient(90deg, var(--moss), var(--mint));
+    border-radius: 99px;
+    transition: width 1s ease;
+  }
+
+  /* ===== TIPS SECTION ===== */
+  #tips { background: var(--deep); }
+
+  .tips-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 1.2rem;
+  }
+
+  .tip-card {
+    background: var(--forest);
+    border: 1px solid rgba(90,158,104,0.12);
+    border-radius: 10px;
+    padding: 1.5rem;
+    transition: transform 0.2s, border-color 0.2s;
+  }
+
+  .tip-card:hover {
+    transform: translateY(-3px);
+    border-color: rgba(90,158,104,0.4);
+  }
+
+  .tip-num {
+    font-family: 'Oswald', sans-serif;
+    font-size: 2.5rem; font-weight: 700;
+    color: rgba(90,158,104,0.2);
+    line-height: 1; margin-bottom: 0.5rem;
+  }
+
+  .tip-card h4 {
+    font-weight: 600; font-size: 0.95rem;
+    margin-bottom: 0.5rem; color: var(--cream);
+  }
+
+  .tip-card p {
+    font-size: 0.83rem; color: var(--muted);
+    line-height: 1.6;
+  }
+
+  /* ===== FOOTER ===== */
+  footer {
+    background: rgba(5,10,5,0.9);
+    border-top: 1px solid rgba(90,158,104,0.1);
+    padding: 2rem 4rem;
+    display: flex; align-items: center; justify-content: space-between;
+  }
+
+  footer .logo {
+    font-family: 'Oswald', sans-serif;
+    font-size: 1.2rem; color: var(--mint);
+    font-weight: 700;
+  }
+
+  footer p {
+    font-size: 0.8rem; color: var(--muted);
+  }
+
+  /* ===== TOAST ===== */
+  .toast {
+    position: fixed; bottom: 2rem; right: 2rem;
+    background: var(--deep);
+    border: 1px solid var(--leaf);
+    border-radius: 10px;
+    padding: 1rem 1.5rem;
+    display: flex; align-items: center; gap: 0.8rem;
+    transform: translateY(100px); opacity: 0;
+    transition: all 0.4s ease;
+    z-index: 9999;
+    max-width: 320px;
+  }
+
+  .toast.show { transform: translateY(0); opacity: 1; }
+
+  .toast-icon { font-size: 1.5rem; }
+
+  .toast-body h4 {
+    font-weight: 700; font-size: 0.95rem;
+    color: var(--mint); margin-bottom: 0.2rem;
+  }
+
+  .toast-body p { font-size: 0.8rem; color: var(--muted); }
+
+  /* ===== MODAL ===== */
+  .modal-overlay {
+    position: fixed; inset: 0;
+    background: rgba(0,0,0,0.8);
+    z-index: 2000;
+    display: flex; align-items: center; justify-content: center;
+    opacity: 0; pointer-events: none;
+    transition: opacity 0.3s;
+  }
+
+  .modal-overlay.open {
+    opacity: 1; pointer-events: all;
+  }
+
+  .modal-box {
+    background: var(--deep);
+    border: 1px solid rgba(90,158,104,0.3);
+    border-radius: 14px;
+    padding: 2.5rem;
+    max-width: 480px; width: 90%;
+    transform: scale(0.9);
+    transition: transform 0.3s;
+  }
+
+  .modal-overlay.open .modal-box { transform: scale(1); }
+
+  .modal-box h2 {
+    font-family: 'Oswald', sans-serif;
+    font-size: 1.8rem; margin-bottom: 0.5rem;
+  }
+
+  .modal-box p { color: var(--muted); font-size: 0.9rem; margin-bottom: 1.5rem; }
+
+  .modal-close {
+    position: absolute; top: 1rem; right: 1rem;
+    background: none; border: none; color: var(--muted);
+    font-size: 1.5rem; cursor: pointer;
+  }
+
+  /* ===== RESPONSIVE ===== */
+  @media (max-width: 900px) {
+    section { padding: 4rem 2rem; }
+    nav { padding: 0 1.2rem; }
+    .nav-links { display: none; }
+    #hero { padding: 6rem 2rem 4rem; flex-direction: column; }
+    .hero-stat { position: static; transform: none; margin-top: 2rem; }
+    .bank-layout, .lapor-layout, .lb-layout { grid-template-columns: 1fr; }
+    footer { flex-direction: column; gap: 0.8rem; text-align: center; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">Lingkungan<span>Ku</span></div>
+  <div class="nav-links">
+    <a href="#dampak">Dampak</a>
+    <a href="#bank-sampah">Bank Sampah</a>
+    <a href="#lapor">Lapor Sampah</a>
+    <a href="#leaderboard">Leaderboard</a>
+    <a href="#lapor" class="nav-cta">+ Lapor Sekarang</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <canvas id="particle-canvas"></canvas>
+  <div class="hero-content">
+    <div class="hero-eyebrow">Gerakan Lingkungan Indonesia</div>
+    <h1 class="hero-title">
+      Sampah <span class="problem">Masalah</span><br>
+      <span class="accent">Solusi</span> Ada<br>di Tanganmu
+    </h1>
+    <p class="hero-sub">
+      Laporkan sampah liar, temukan bank sampah terdekat, dan raih poin setiap aksi nyatamu. Bersama kita jaga bumi untuk generasi mendatang.
+    </p>
+    <div class="hero-btns">
+      <a href="#lapor" class="btn-primary">📸 Lapor Sampah & Raih Poin</a>
+      <a href="#bank-sampah" class="btn-outline">🗺️ Bank Sampah Terdekat</a>
+    </div>
+  </div>
+  <div class="hero-stat">
+    <div class="stat-ring">
+      <div class="stat-inner">
+        <div class="stat-num" id="counter-laporan">0</div>
+        <div class="stat-label">Laporan<br>Bulan Ini</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- DAMPAK SAMPAH -->
+<section id="dampak">
+  <div class="section-label">Mengapa Harus Peduli?</div>
+  <h2 class="section-title">Dampak Sampah pada<br>Lingkungan Kita</h2>
+  <p class="section-desc">Indonesia menghasilkan sekitar 67 juta ton sampah per tahun. Inilah yang terjadi ketika sampah tidak dikelola dengan benar.</p>
+  <div class="impact-grid">
+    <div class="impact-card">
+      <div class="impact-icon">🌊</div>
+      <h3>Pencemaran Air</h3>
+      <p>Sampah plastik dan limbah kimia mencemari sungai dan laut, merusak ekosistem akuatik dan mengancam sumber air bersih jutaan orang.</p>
+      <span class="impact-stat">70%</span>
+      <p style="font-size:0.75rem;color:var(--muted);margin-top:0.3rem">sungai Indonesia tercemar sampah</p>
+    </div>
+    <div class="impact-card">
+      <div class="impact-icon">🌡️</div>
+      <h3>Perubahan Iklim</h3>
+      <p>Sampah organik di TPA menghasilkan gas metana — gas rumah kaca 25x lebih kuat dari CO₂ yang mempercepat pemanasan global.</p>
+      <span class="impact-stat">14%</span>
+      <p style="font-size:0.75rem;color:var(--muted);margin-top:0.3rem">emisi GRK dari sektor sampah</p>
+    </div>
+    <div class="impact-card">
+      <div class="impact-icon">🦋</div>
+      <h3>Kerusakan Ekosistem</h3>
+      <p>Lebih dari 700 spesies laut terancam karena sampah plastik. Mikroplastik bahkan masuk ke rantai makanan yang kita konsumsi sehari-hari.</p>
+      <span class="impact-stat">8 Juta</span>
+      <p style="font-size:0.75rem;color:var(--muted);margin-top:0.3rem">ton plastik masuk laut tiap tahun</p>
+    </div>
+    <div class="impact-card">
+      <div class="impact-icon">😷</div>
+      <h3>Bahaya Kesehatan</h3>
+      <p>Sampah yang tidak dikelola menjadi sarang penyakit seperti demam berdarah, kolera, dan diare — membunuh ribuan orang setiap tahunnya.</p>
+      <span class="impact-stat">2.5 Juta</span>
+      <p style="font-size:0.75rem;color:var(--muted);margin-top:0.3rem">kematian terkait penyakit dari sampah/tahun</p>
+    </div>
+    <div class="impact-card">
+      <div class="impact-icon">💸</div>
+      <h3>Kerugian Ekonomi</h3>
+      <p>Wisata bahari, perikanan, dan pertanian terdampak parah oleh polusi sampah — Indonesia rugi miliaran rupiah setiap tahunnya.</p>
+      <span class="impact-stat">Rp 1.3T</span>
+      <p style="font-size:0.75rem;color:var(--muted);margin-top:0.3rem">kerugian sektor pariwisata per tahun</p>
+    </div>
+    <div class="impact-card">
+      <div class="impact-icon">🌍</div>
+      <h3>Tanah Tidak Subur</h3>
+      <p>Plastik dan logam berat dari sampah meresap ke tanah, membuatnya tidak subur hingga ratusan tahun dan mengurangi kapasitas pertanian.</p>
+      <span class="impact-stat">450 Thn</span>
+      <p style="font-size:0.75rem;color:var(--muted);margin-top:0.3rem">waktu plastik untuk terurai di tanah</p>
+    </div>
+  </div>
+</section>
+
+<!-- BANK SAMPAH TERDEKAT -->
+<section id="bank-sampah">
+  <div class="section-label">Temukan Lokasi</div>
+  <h2 class="section-title">Bank Sampah Terdekat</h2>
+  <p class="section-desc">Klik lokasi untuk melihat informasi lengkap. Aktifkan GPS untuk menemukan bank sampah yang paling dekat denganmu.</p>
+  <div class="bank-layout">
+    <div class="bank-list" id="bank-list"></div>
+    <div class="map-container">
+      <div class="map-placeholder">
+        <div class="map-grid"></div>
+        <div class="map-pins" id="map-pins"></div>
+        <div class="map-btn">
+          <button class="btn-primary" onclick="detectLocation()">📍 Aktifkan GPS</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- LAPOR SAMPAH -->
+<section id="lapor">
+  <div class="section-label">Aksi Nyata</div>
+  <h2 class="section-title">Lapor Sampah,<br>Raih Poin</h2>
+  <p class="section-desc">Foto sampah yang kamu temukan di luar tempat sampah, kirim laporannya, dan dapatkan poin yang bisa masuk leaderboard!</p>
+  <div class="lapor-layout">
+    <div>
+      <div class="upload-box" id="upload-box" onclick="document.getElementById('file-input').click()" 
+           ondragover="handleDrag(event)" ondrop="handleDrop(event)" ondragleave="this.classList.remove('drag-over')">
+        <div class="preview-container" id="preview-container">
+          <img id="preview-img" src="" alt="Preview">
+          <div class="preview-overlay">
+            <span style="color:white;font-size:0.85rem">Ganti Foto</span>
+          </div>
+        </div>
+        <div id="upload-placeholder">
+          <div class="upload-icon">📸</div>
+          <h3>Upload Foto Sampah</h3>
+          <p>Drag & drop atau klik untuk memilih foto<br><span style="color:var(--muted);font-size:0.75rem">JPG, PNG, WEBP — maks 10MB</span></p>
+          <span class="btn-primary" style="display:inline-block;pointer-events:none">Pilih Foto</span>
+        </div>
+        <input type="file" id="file-input" accept="image/*" onchange="handleFileSelect(event)">
+      </div>
+      <div class="ai-result" id="ai-result">
+        <h4>🤖 Analisis AI</h4>
+        <div id="ai-content"></div>
+      </div>
+    </div>
+    <div>
+      <div class="lapor-form">
+        <div class="form-group">
+          <label>Nama Kamu</label>
+          <input type="text" id="inp-nama" placeholder="Masukkan nama lengkap">
+        </div>
+        <div class="form-group">
+          <label>Lokasi Temuan</label>
+          <input type="text" id="inp-lokasi" placeholder="Contoh: Jl. Sudirman No. 5, Jakarta">
+        </div>
+        <div class="form-group">
+          <label>Jenis Sampah</label>
+          <select id="inp-jenis">
+            <option value="">-- Pilih Jenis --</option>
+            <option value="plastik">♻️ Plastik (50 poin)</option>
+            <option value="organik">🍃 Organik (30 poin)</option>
+            <option value="b3">☣️ Berbahaya / B3 (100 poin)</option>
+            <option value="elektronik">💻 Elektronik (80 poin)</option>
+            <option value="kertas">📄 Kertas/Kardus (25 poin)</option>
+            <option value="logam">🔧 Logam/Kaleng (60 poin)</option>
+            <option value="lainnya">❓ Lainnya (20 poin)</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Keterangan Tambahan</label>
+          <textarea id="inp-ket" placeholder="Deskripsikan kondisi sampah, jumlah, atau hal lain yang perlu diketahui..."></textarea>
+        </div>
+        <div class="poin-preview" id="poin-preview">
+          <div class="poin-icon">🏆</div>
+          <div class="poin-info">
+            <h4 id="poin-val">— Poin</h4>
+            <p>Poin akan ditambahkan ke akun kamu setelah laporan diverifikasi</p>
+          </div>
+        </div>
+        <button class="btn-primary" onclick="submitLaporan()" style="font-size:1rem;padding:1rem">
+          🚀 Kirim Laporan
+        </button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- LEADERBOARD -->
+<section id="leaderboard">
+  <div class="section-label">Pejuang Lingkungan</div>
+  <h2 class="section-title">Papan Peringkat</h2>
+  <p class="section-desc">Siapa yang paling banyak berkontribusi menjaga kebersihan lingkungan? Lihat peringkatmu!</p>
+  <div class="lb-layout">
+    <div>
+      <div class="lb-table-wrap">
+        <div class="lb-header">
+          <div>#</div>
+          <div>Pengguna</div>
+          <div style="text-align:center">Laporan</div>
+          <div style="text-align:right">Poin</div>
+        </div>
+        <div id="lb-body"></div>
+      </div>
+    </div>
+    <div>
+      <div class="my-rank-card">
+        <h3>🌿 Statistik Kamu</h3>
+        <div class="my-stats">
+          <div class="my-stat-box">
+            <div class="val" id="my-poin">0</div>
+            <div class="key">Total Poin</div>
+          </div>
+          <div class="my-stat-box">
+            <div class="val" id="my-laporan">0</div>
+            <div class="key">Laporan</div>
+          </div>
+        </div>
+        <div class="progress-bar-wrap">
+          <div class="progress-label">
+            <span>Menuju level berikutnya</span>
+            <span id="prog-label">0 / 100</span>
+          </div>
+          <div class="progress-bar">
+            <div class="progress-fill" id="prog-fill" style="width:0%"></div>
+          </div>
+        </div>
+        <div style="margin-top:1rem;padding:1rem;background:rgba(90,158,104,0.08);border-radius:8px;font-size:0.85rem;color:var(--muted);line-height:1.6">
+          <strong style="color:var(--mint)">🎯 Cara Dapatkan Poin:</strong><br>
+          ♻️ Plastik = 50 pts &nbsp;|&nbsp; 🍃 Organik = 30 pts<br>
+          ☣️ B3 = 100 pts &nbsp;|&nbsp; 💻 Elektronik = 80 pts<br>
+          🔧 Logam = 60 pts &nbsp;|&nbsp; 📄 Kertas = 25 pts
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TIPS -->
+<section id="tips">
+  <div class="section-label">Edukasi</div>
+  <h2 class="section-title">Tips Kelola Sampah</h2>
+  <p class="section-desc">Langkah kecil yang bisa kamu mulai hari ini untuk mengurangi dampak sampah.</p>
+  <div class="tips-grid" id="tips-grid"></div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="logo">LingkunganKu</div>
+  <p>© 2025 LingkunganKu · Gerakan Lingkungan Digital Indonesia</p>
+  <p>Dibuat dengan 💚 untuk Bumi</p>
+</footer>
+
+<!-- TOAST -->
+<div class="toast" id="toast">
+  <div class="toast-icon" id="toast-icon">✅</div>
+  <div class="toast-body">
+    <h4 id="toast-title">Berhasil!</h4>
+    <p id="toast-msg">Laporan kamu telah dikirim.</p>
+  </div>
+</div>
+
+<!-- MODAL BANK -->
+<div class="modal-overlay" id="bank-modal" onclick="closeBankModal(event)">
+  <div class="modal-box" style="position:relative">
+    <button class="modal-close" onclick="document.getElementById('bank-modal').classList.remove('open')">✕</button>
+    <h2 id="modal-bank-name"></h2>
+    <p id="modal-bank-desc"></p>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin-bottom:1.5rem">
+      <div style="background:rgba(90,158,104,0.08);border-radius:8px;padding:1rem;text-align:center">
+        <div style="font-size:0.75rem;color:var(--muted);text-transform:uppercase;letter-spacing:1px;margin-bottom:0.3rem">Jam Operasional</div>
+        <div id="modal-jam" style="font-weight:600;color:var(--cream)"></div>
+      </div>
+      <div style="background:rgba(90,158,104,0.08);border-radius:8px;padding:1rem;text-align:center">
+        <div style="font-size:0.75rem;color:var(--muted);text-transform:uppercase;letter-spacing:1px;margin-bottom:0.3rem">Jarak</div>
+        <div id="modal-jarak" style="font-family:Oswald;font-size:1.5rem;color:var(--amber);font-weight:700"></div>
+      </div>
+    </div>
+    <div style="background:rgba(90,158,104,0.06);border-radius:8px;padding:1rem;margin-bottom:1.5rem">
+      <div style="font-size:0.75rem;color:var(--muted);margin-bottom:0.4rem;text-transform:uppercase;letter-spacing:1px">Menerima</div>
+      <div id="modal-jenis" style="font-size:0.9rem;color:var(--cream)"></div>
+    </div>
+    <a id="modal-maps-link" href="#" target="_blank" class="btn-primary" style="display:block;text-align:center;text-decoration:none">
+      🗺️ Buka di Google Maps
+    </a>
+  </div>
+</div>
+
+<script>
+// ===== DATA =====
+const bankSampahData = [
+  {
+    id: 1, name: "Bank Sampah Induk Kota Hijau",
+    addr: "Jl. Kebersihan No. 12, Jakarta Selatan",
+    jarak: "0.8 km", jam: "08:00 – 17:00",
+    jenis: "Plastik, Kertas, Logam, Kaca",
+    desc: "Bank sampah induk dengan kapasitas besar dan sistem digital terintegrasi. Menerima berbagai jenis sampah non-organik.",
+    top: "30%", left: "35%",
+    maps: "https://maps.google.com/?q=Bank+Sampah+Jakarta+Selatan"
+  },
+  {
+    id: 2, name: "Bank Sampah Mandiri Sejahtera",
+    addr: "Jl. Merdeka Utara Blok C3, Bandung",
+    jarak: "1.2 km", jam: "07:00 – 16:00",
+    jenis: "Plastik, Kertas, Kardus, Elektronik",
+    desc: "Dikelola oleh komunitas warga setempat. Aktif setiap hari kerja dengan sistem setor dan tabungan.",
+    top: "50%", left: "60%",
+    maps: "https://maps.google.com/?q=Bank+Sampah+Bandung"
+  },
+  {
+    id: 3, name: "TPS 3R Bersih Nusantara",
+    addr: "Jl. Hijau Lestari No. 5, Surabaya",
+    jarak: "2.1 km", jam: "06:00 – 18:00",
+    jenis: "Semua jenis sampah, termasuk B3",
+    desc: "Fasilitas 3R (Reduce, Reuse, Recycle) lengkap dengan area pengomposan dan daur ulang plastik.",
+    top: "65%", left: "25%",
+    maps: "https://maps.google.com/?q=TPS+3R+Surabaya"
+  },
+  {
+    id: 4, name: "Bank Sampah Digital EcoPoint",
+    addr: "Jl. Pemuda No. 88, Yogyakarta",
+    jarak: "3.4 km", jam: "08:00 – 20:00",
+    jenis: "Plastik, Elektronik, Logam, Baterai",
+    desc: "Bank sampah modern berbasis aplikasi. Poin digital bisa ditukar dengan berbagai reward menarik.",
+    top: "40%", left: "75%",
+    maps: "https://maps.google.com/?q=Bank+Sampah+Yogyakarta"
+  },
+  {
+    id: 5, name: "Pusat Daur Ulang Hijau Lestari",
+    addr: "Jl. Raya Bogor KM 14, Depok",
+    jarak: "4.7 km", jam: "07:30 – 15:30",
+    jenis: "Kertas, Kardus, Plastik, Kaca",
+    desc: "Pusat daur ulang dengan kapasitas industri. Bekerjasama dengan berbagai perusahaan untuk mendaur ulang limbah.",
+    top: "75%", left: "55%",
+    maps: "https://maps.google.com/?q=Pusat+Daur+Ulang+Depok"
+  }
+];
+
+const tipsData = [
+  { num: "01", title: "Pilah Sampah dari Sumbernya", body: "Pisahkan sampah organik, anorganik, dan B3 sejak di rumah. Hal ini mempermudah daur ulang dan mengurangi volume TPA." },
+  { num: "02", title: "Kurangi Penggunaan Plastik Sekali Pakai", body: "Bawa tas belanja sendiri, gunakan botol minum isi ulang, dan hindari sedotan plastik. Setiap pilihan kecil membuat perbedaan besar." },
+  { num: "03", title: "Kompos untuk Sampah Organik", body: "Sisa makanan dan daun bisa menjadi pupuk kompos berkualitas. Manfaatkan untuk tanaman rumah atau donasikan ke petani sekitar." },
+  { num: "04", title: "Setor Sampah ke Bank Sampah", body: "Manfaatkan bank sampah terdekat untuk menukar sampah daur ulang dengan uang atau poin. Lingkungan bersih, kantong juga bertambah." },
+  { num: "05", title: "Laporkan Sampah Liar", body: "Jika menemukan sampah di tempat tidak semestinya, laporkan melalui fitur Lapor Sampah di aplikasi ini dan dapatkan poin reward." },
+  { num: "06", title: "Edukasi Orang Sekitar", body: "Ajak keluarga, teman, dan tetangga untuk peduli lingkungan. Perubahan besar dimulai dari komunitas kecil yang sadar dan bertindak." },
+];
+
+// Leaderboard data (simulasi, plus data dari laporan user)
+let leaderboardData = [
+  { nama: "Budi Santoso", lokasi: "Jakarta", laporan: 47, poin: 2340, avatar: "🧑" },
+  { nama: "Siti Rahayu", lokasi: "Bandung", laporan: 38, poin: 1920, avatar: "👩" },
+  { nama: "Ahmad Fauzi", lokasi: "Surabaya", laporan: 31, poin: 1580, avatar: "👨" },
+  { nama: "Dewi Pertiwi", lokasi: "Yogyakarta", laporan: 29, poin: 1450, avatar: "👩" },
+  { nama: "Rizki Pratama", lokasi: "Medan", laporan: 24, poin: 1200, avatar: "🧑" },
+  { nama: "Linda Susanti", lokasi: "Makassar", laporan: 19, poin: 960, avatar: "👩" },
+  { nama: "Eko Wibowo", lokasi: "Semarang", laporan: 15, poin: 750, avatar: "👨" },
+  { nama: "Nia Kurniasih", lokasi: "Palembang", laporan: 12, poin: 600, avatar: "👩" },
+];
+
+let myPoin = 0, myLaporan = 0;
+const poinMap = { plastik: 50, organik: 30, b3: 100, elektronik: 80, kertas: 25, logam: 60, lainnya: 20 };
+
+// ===== PARTICLE CANVAS =====
+const canvas = document.getElementById('particle-canvas');
+const ctx = canvas.getContext('2d');
+let particles = [];
+
+function resizeCanvas() {
+  canvas.width = canvas.offsetWidth;
+  canvas.height = canvas.offsetHeight;
+}
+
+class Particle {
+  constructor() { this.reset(); }
+  reset() {
+    this.x = Math.random() * canvas.width;
+    this.y = Math.random() * canvas.height;
+    this.size = Math.random() * 4 + 1;
+    this.speedX = (Math.random() - 0.5) * 0.5;
+    this.speedY = -Math.random() * 0.8 - 0.2;
+    this.life = Math.random();
+    this.maxLife = Math.random() * 0.02 + 0.003;
+    this.char = ['🍃','♻️','💚','🌿'][Math.floor(Math.random() * 4)];
+    this.isChar = Math.random() > 0.85;
+    this.opacity = Math.random() * 0.4 + 0.1;
+  }
+  update() {
+    this.x += this.speedX;
+    this.y += this.speedY;
+    this.life += this.maxLife;
+    if (this.life > 1 || this.y < -20) this.reset();
+  }
+  draw() {
+    const alpha = Math.sin(this.life * Math.PI) * this.opacity;
+    if (this.isChar) {
+      ctx.save();
+      ctx.globalAlpha = alpha;
+      ctx.font = `${this.size * 4}px serif`;
+      ctx.fillText(this.char, this.x, this.y);
+      ctx.restore();
+    } else {
+      ctx.save();
+      ctx.globalAlpha = alpha;
+      ctx.fillStyle = `hsl(${120 + Math.random()*40}, 60%, 50%)`;
+      ctx.beginPath();
+      ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.restore();
+    }
+  }
+}
+
+function initParticles() {
+  resizeCanvas();
+  particles = Array.from({ length: 60 }, () => new Particle());
+}
+
+function animParticles() {
+  ctx.clearRect(0, 0, canvas.width, canvas.height);
+  particles.forEach(p => { p.update(); p.draw(); });
+  requestAnimationFrame(animParticles);
+}
+
+window.addEventListener('resize', resizeCanvas);
+initParticles();
+animParticles();
+
+// ===== COUNTER ANIM =====
+function animCount(el, target, dur = 2000) {
+  let start = null;
+  const step = (ts) => {
+    if (!start) start = ts;
+    const prog = Math.min((ts - start) / dur, 1);
+    el.textContent = Math.floor(prog * target).toLocaleString('id-ID');
+    if (prog < 1) requestAnimationFrame(step);
+  };
+  requestAnimationFrame(step);
+}
+
+const obs = new IntersectionObserver(entries => {
+  entries.forEach(e => {
+    if (e.isIntersecting) {
+      animCount(document.getElementById('counter-laporan'), 2847);
+      obs.disconnect();
+    }
+  });
+}, { threshold: 0.3 });
+obs.observe(document.getElementById('hero'));
+
+// ===== BANK SAMPAH RENDER =====
+function renderBankSampah() {
+  const list = document.getElementById('bank-list');
+  const pins = document.getElementById('map-pins');
+
+  list.innerHTML = bankSampahData.map((b, i) => `
+    <div class="bank-item" id="bank-${b.id}" onclick="selectBank(${b.id})">
+      <div class="bank-dot"></div>
+      <div class="bank-info">
+        <div class="bank-name">${b.name}</div>
+        <div class="bank-addr">${b.addr}</div>
+      </div>
+      <div class="bank-dist">${b.jarak}</div>
+    </div>
+  `).join('');
+
+  pins.innerHTML = bankSampahData.map(b => `
+    <div class="map-pin" style="top:${b.top};left:${b.left}" onclick="openBankModal(${b.id})">
+      <div class="pin-icon">📍</div>
+      <div class="pin-label">${b.name.split(' ').slice(0,3).join(' ')}</div>
+    </div>
+  `).join('');
+}
+
+function selectBank(id) {
+  document.querySelectorAll('.bank-item').forEach(el => el.classList.remove('active'));
+  document.getElementById(`bank-${id}`).classList.add('active');
+  openBankModal(id);
+}
+
+function openBankModal(id) {
+  const b = bankSampahData.find(x => x.id === id);
+  document.getElementById('modal-bank-name').textContent = b.name;
+  document.getElementById('modal-bank-desc').textContent = b.desc;
+  document.getElementById('modal-jam').textContent = b.jam;
+  document.getElementById('modal-jarak').textContent = b.jarak;
+  document.getElementById('modal-jenis').textContent = b.jenis;
+  document.getElementById('modal-maps-link').href = b.maps;
+  document.getElementById('bank-modal').classList.add('open');
+}
+
+function closeBankModal(e) {
+  if (e.target.id === 'bank-modal') {
+    document.getElementById('bank-modal').classList.remove('open');
+  }
+}
+
+function detectLocation() {
+  showToast('📍', 'GPS Aktif', 'Mendeteksi lokasi terdekat kamu...');
+  setTimeout(() => {
+    showToast('✅', 'Lokasi Ditemukan!', 'Menampilkan bank sampah di sekitarmu.');
+    document.querySelectorAll('.map-pin .pin-icon').forEach(el => {
+      el.style.filter = 'drop-shadow(0 0 8px #5a9e68)';
+    });
+  }, 1800);
+}
+
+// ===== UPLOAD & AI ANALYSIS =====
+let selectedFile = null;
+
+function handleFileSelect(e) {
+  const file = e.target.files[0];
+  if (file) processFile(file);
+}
+
+function handleDrag(e) {
+  e.preventDefault();
+  document.getElementById('upload-box').classList.add('drag-over');
+}
+
+function handleDrop(e) {
+  e.preventDefault();
+  document.getElementById('upload-box').classList.remove('drag-over');
+  const file = e.dataTransfer.files[0];
+  if (file && file.type.startsWith('image/')) processFile(file);
+}
+
+function processFile(file) {
+  selectedFile = file;
+  const reader = new FileReader();
+  reader.onload = (e) => {
+    const img = document.getElementById('preview-img');
+    img.src = e.target.result;
+    document.getElementById('preview-container').style.display = 'block';
+    document.getElementById('upload-placeholder').style.display = 'none';
+    analyzeWithAI(file);
+  };
+  reader.readAsDataURL(file);
+}
+
+let lastAiResult = null; // simpan hasil analisis terakhir untuk dipakai saat submit
+
+async function analyzeWithAI(file) {
+  const resultBox = document.getElementById('ai-result');
+  const content = document.getElementById('ai-content');
+  resultBox.style.display = 'block';
+  content.innerHTML = `<div class="ai-loading"><div class="dot-blink"></div><div class="dot-blink"></div><div class="dot-blink"></div><span style="margin-left:0.5rem">Mengirim foto ke AI (Groq Vision)...</span></div>`;
+  lastAiResult = null;
+
+  try {
+    const formData = new FormData();
+    formData.append('foto', file);
+
+    const response = await fetch('/api/analyze', {
+      method: 'POST',
+      body: formData
+    });
+
+    const payload = await response.json();
+
+    if (!response.ok) {
+      throw new Error(payload.error || 'Gagal menganalisis foto');
+    }
+
+    const result = payload.result;
+    lastAiResult = result;
+
+    if (!result.valid) {
+      content.innerHTML = `<p style="color:var(--red)">⚠️ Foto ini sepertinya bukan foto sampah. Mohon upload foto sampah yang dibuang sembarangan.</p>`;
+      return;
+    }
+
+    const jenisBadge = { plastik:'♻️', organik:'🍃', b3:'☣️', elektronik:'💻', kertas:'📄', logam:'🔧', campuran:'🗑️' };
+    const badge = jenisBadge[result.jenis] || '🗑️';
+    const bahayaColor = result.bahaya === 'tinggi' ? 'var(--red)' : result.bahaya === 'sedang' ? 'var(--amber)' : 'var(--leaf)';
+
+    content.innerHTML = `
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:0.6rem;margin-bottom:0.8rem">
+        <div style="background:rgba(90,158,104,0.1);border-radius:6px;padding:0.6rem;text-align:center">
+          <div style="font-size:1.3rem">${badge}</div>
+          <div style="font-size:0.75rem;color:var(--muted)">Jenis</div>
+          <div style="font-weight:600;color:var(--cream);text-transform:capitalize">${result.jenis}</div>
+        </div>
+        <div style="background:rgba(90,158,104,0.1);border-radius:6px;padding:0.6rem;text-align:center">
+          <div style="font-size:1.3rem">⚠️</div>
+          <div style="font-size:0.75rem;color:var(--muted)">Bahaya</div>
+          <div style="font-weight:600;color:${bahayaColor};text-transform:capitalize">${result.bahaya}</div>
+        </div>
+      </div>
+      <p style="margin-bottom:0.5rem"><strong style="color:var(--mint)">Volume:</strong> ${result.volume}</p>
+      <p style="margin-bottom:0.8rem"><strong style="color:var(--mint)">Saran:</strong> ${result.saran}</p>
+      <div style="background:rgba(232,184,109,0.15);border-radius:6px;padding:0.6rem;text-align:center">
+        <span style="font-family:Oswald;font-size:1.5rem;color:var(--amber);font-weight:700">+${result.poin} Poin</span>
+        <span style="font-size:0.8rem;color:var(--muted);margin-left:0.5rem">akan kamu dapatkan</span>
+      </div>
+    `;
+
+    // Auto-fill jenis
+    const selectEl = document.getElementById('inp-jenis');
+    const matchJenis = ['plastik','organik','b3','elektronik','kertas','logam'].find(j => j === result.jenis);
+    if (matchJenis) selectEl.value = matchJenis;
+    updatePoinPreview();
+
+  } catch (err) {
+    content.innerHTML = `<p style="color:var(--red)">⚠️ ${err.message || 'Tidak dapat menganalisis foto. Pastikan server berjalan dan GROQ_API_KEY sudah diset di .env'}</p>`;
+  }
+}
+
+// ===== POIN PREVIEW =====
+document.getElementById('inp-jenis').addEventListener('change', updatePoinPreview);
+
+function updatePoinPreview() {
+  const jenis = document.getElementById('inp-jenis').value;
+  const poin = poinMap[jenis] || 0;
+  document.getElementById('poin-val').textContent = poin ? `+${poin} Poin` : '— Poin';
+}
+
+// ===== SUBMIT LAPORAN =====
+function submitLaporan() {
+  const nama = document.getElementById('inp-nama').value.trim();
+  const lokasi = document.getElementById('inp-lokasi').value.trim();
+  const jenis = document.getElementById('inp-jenis').value;
+
+  if (!nama) { showToast('⚠️','Nama Kosong','Masukkan nama kamu terlebih dahulu.'); return; }
+  if (!lokasi) { showToast('⚠️','Lokasi Kosong','Masukkan lokasi temuan sampah.'); return; }
+  if (!jenis) { showToast('⚠️','Jenis Belum Dipilih','Pilih jenis sampah yang ditemukan.'); return; }
+  if (!selectedFile) { showToast('⚠️','Foto Belum Ada','Upload foto sampah terlebih dahulu.'); return; }
+
+  const poin = (lastAiResult && lastAiResult.valid) ? lastAiResult.poin : poinMap[jenis];
+  myPoin += poin;
+  myLaporan += 1;
+
+  // Update or add user to leaderboard
+  const existing = leaderboardData.find(u => u.nama === nama);
+  if (existing) {
+    existing.poin += poin;
+    existing.laporan += 1;
+  } else {
+    leaderboardData.push({ nama, lokasi, laporan: 1, poin, avatar: '🙋' });
+  }
+  leaderboardData.sort((a, b) => b.poin - a.poin);
+
+  renderLeaderboard();
+  updateMyStats();
+  showToast('🎉', `+${poin} Poin Berhasil!`, `Laporan ${jenis} kamu telah diterima.`);
+
+  // Reset form
+  document.getElementById('inp-nama').value = '';
+  document.getElementById('inp-lokasi').value = '';
+  document.getElementById('inp-jenis').value = '';
+  document.getElementById('inp-ket').value = '';
+  document.getElementById('preview-container').style.display = 'none';
+  document.getElementById('upload-placeholder').style.display = 'block';
+  document.getElementById('ai-result').style.display = 'none';
+  document.getElementById('poin-val').textContent = '— Poin';
+  selectedFile = null;
+  lastAiResult = null;
+  document.getElementById('file-input').value = '';
+
+  // Scroll to leaderboard
+  setTimeout(() => {
+    document.getElementById('leaderboard').scrollIntoView({ behavior: 'smooth' });
+  }, 1500);
+}
+
+// ===== LEADERBOARD =====
+function renderLeaderboard() {
+  const body = document.getElementById('lb-body');
+  body.innerHTML = leaderboardData.slice(0, 10).map((u, i) => {
+    const rankClass = i === 0 ? 'gold' : i === 1 ? 'silver' : i === 2 ? 'bronze' : '';
+    const rankIcon = i === 0 ? '🥇' : i === 1 ? '🥈' : i === 2 ? '🥉' : `#${i+1}`;
+    return `
+      <div class="lb-row">
+        <div class="lb-rank ${rankClass}">${rankIcon}</div>
+        <div class="lb-user">
+          <div class="lb-avatar">${u.avatar}</div>
+          <div>
+            <div class="lb-name">${u.nama}</div>
+            <div class="lb-loc">📍 ${u.lokasi}</div>
+          </div>
+        </div>
+        <div class="lb-laporan">${u.laporan} laporan</div>
+        <div class="lb-poin">${u.poin.toLocaleString('id-ID')}</div>
+      </div>
+    `;
+  }).join('');
+}
+
+function updateMyStats() {
+  document.getElementById('my-poin').textContent = myPoin.toLocaleString('id-ID');
+  document.getElementById('my-laporan').textContent = myLaporan;
+  const levelPoin = [100, 300, 600, 1000, 2000];
+  const current = levelPoin.find(l => myPoin < l) || 5000;
+  const prev = levelPoin[levelPoin.indexOf(current) - 1] || 0;
+  const prog = Math.min(((myPoin - prev) / (current - prev)) * 100, 100);
+  document.getElementById('prog-fill').style.width = `${prog}%`;
+  document.getElementById('prog-label').textContent = `${myPoin} / ${current}`;
+}
+
+// ===== TIPS =====
+function renderTips() {
+  document.getElementById('tips-grid').innerHTML = tipsData.map(t => `
+    <div class="tip-card">
+      <div class="tip-num">${t.num}</div>
+      <h4>${t.title}</h4>
+      <p>${t.body}</p>
+    </div>
+  `).join('');
+}
+
+// ===== TOAST =====
+function showToast(icon, title, msg) {
+  const toast = document.getElementById('toast');
+  document.getElementById('toast-icon').textContent = icon;
+  document.getElementById('toast-title').textContent = title;
+  document.getElementById('toast-msg').textContent = msg;
+  toast.classList.add('show');
+  setTimeout(() => toast.classList.remove('show'), 4000);
+}
+
+// ===== INIT =====
+renderBankSampah();
+renderLeaderboard();
+renderTips();
+updateMyStats();
+</script>
+</body>
+</html>

@@ -1,0 +1,8 @@
+{
+  "buildCommand": false,
+  "functions": {
+    "api/analyze.js": {
+      "maxDuration": 30
+    }
+  }
+}
